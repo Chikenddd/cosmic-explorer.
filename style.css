@@ -213,3 +213,59 @@ footer {
     padding: 55px 18px;
   }
 }
+
+/* INTERACTION IMPROVEMENTS */
+
+nav a {
+  transition: color 0.25s ease;
+}
+
+.object-card {
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.object-card:hover {
+  transform: translateY(-4px);
+  border-color: #57d6df;
+  background: #131d24;
+}
+
+.object-card button {
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+#search {
+  transition: border-color 0.2s ease;
+}
+
+#search:focus-visible,
+button:focus-visible,
+nav a:focus-visible {
+  outline: 2px solid #57d6df;
+  outline-offset: 4px;
+}
+
+#sky-map {
+  position: relative;
+  min-height: 280px;
+}
+
+@media (max-width: 550px) {
+  #sky-map {
+    height: 300px;
+  }
+
+  main {
+    padding: 18px;
+  }
+
+  .section-heading {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+}
