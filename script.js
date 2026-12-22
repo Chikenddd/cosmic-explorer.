@@ -10,7 +10,7 @@ const objects = [
     distance: "2.5 million light-years",
     constellation: "Andromeda",
 
-    imageQuery: "Andromeda Galaxy",
+    imageQuery: "Andromeda Galaxy NASA",
     
     description:
       "Andromeda is the nearest major galaxy to the Milky Way. It contains hundreds of billions of stars and is approaching our galaxy.",
@@ -23,6 +23,9 @@ const objects = [
     type: "Nebula",
     distance: "1,344 light-years",
     constellation: "Orion",
+    
+    imageQuery: "Orion Nebula Hubble NASA",
+    
     description:
       "The Orion Nebula is a large star-forming region containing young stars, gas and dust.",
     fact:
@@ -34,6 +37,9 @@ const objects = [
     type: "Galaxy",
     distance: "Our home galaxy",
     constellation: "Sagittarius region",
+
+    imageQuery: "Milky Way Galactic Center NASA",
+    
     description:
       "The Milky Way is a barred spiral galaxy containing our Solar System and hundreds of billions of stars.",
     fact:
@@ -45,6 +51,9 @@ const objects = [
     type: "Supernova Remnant",
     distance: "6,500 light-years",
     constellation: "Taurus",
+
+    imageQuery: "Crab Nebula NASA",
+    
     description:
       "The Crab Nebula is an expanding cloud of material left behind by a supernova explosion observed in 1054.",
     fact:
@@ -56,6 +65,9 @@ const objects = [
     type: "Galaxy",
     distance: "Approximately 30 million light-years",
     constellation: "Virgo",
+
+    imageQuery: "Sombrero Galaxy NASA",
+    
     description:
       "The Sombrero Galaxy is known for its bright central bulge and prominent dark dust lane.",
     fact:
@@ -67,6 +79,9 @@ const objects = [
     type: "Star Cluster",
     distance: "Approximately 444 light-years",
     constellation: "Taurus",
+
+    imageQuery: "Pleiades Star Cluster NASA"
+      
     description:
       "The Pleiades is an open star cluster containing young, hot stars surrounded by reflection nebulosity.",
     fact:
