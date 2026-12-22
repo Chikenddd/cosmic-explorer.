@@ -9,6 +9,9 @@ const objects = [
     type: "Galaxy",
     distance: "2.5 million light-years",
     constellation: "Andromeda",
+
+    imageQuery: "Andromeda Galaxy",
+    
     description:
       "Andromeda is the nearest major galaxy to the Milky Way. It contains hundreds of billions of stars and is approaching our galaxy.",
     fact:
@@ -131,6 +134,50 @@ function displayObjects(list) {
     const name = document.createElement("h3");
     name.textContent = object.name;
 
+    // ASTRONOMICAL IMAGE
+    if (object.imageQuery) {
+      const image = document.createElement("img");
+      image.className = "object-image";
+      image.alt = object.name;
+      image.loading = "lazy";
+      image.src = "";
+
+      const credit = document.createElement("small");
+      credit.textContent = "Loading NASA image...";
+
+      card.append(image, credit);
+
+      fetch(
+        `https://images-api.nasa.gov/search?q=${encodeURIComponent(object.imageQuery)}&media_type=image`
+      )
+        .then(response => {
+          if (!response.ok) throw new Error("Image request failed");
+          return response.json();
+        })
+        .then(data => {
+          const item = data.collection.items.find(item =>
+            item.links?.some(link => link.render === "image")
+          );
+
+          if (!item) throw new Error("No image found");
+
+          const imageLink = item.links.find(
+            link => link.render === "image"
+          );
+
+          image.src = imageLink.href;
+
+          const metadata = item.data[0];
+          credit.textContent =
+            "Image: " +
+            (metadata.photographer || metadata.center || "NASA");
+        })
+        .catch(() => {
+          image.remove();
+          credit.textContent = "Image currently unavailable.";
+        });
+    }
+
     const type = document.createElement("p");
     type.textContent = object.type;
 
@@ -149,6 +196,7 @@ function displayObjects(list) {
     container.appendChild(card);
   });
 }
+
 
 // ==========================================
 // PRECISE SEARCH
@@ -233,3 +281,4 @@ function createSkyMap() {
 
 displayObjects(objects);
 createSkyMap();
+
