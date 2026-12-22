@@ -80,7 +80,7 @@ const objects = [
     distance: "Approximately 444 light-years",
     constellation: "Taurus",
 
-    imageQuery: "Pleiades Star Cluster NASA"
+    imageQuery: "Pleiades Star Cluster NASA",
       
     description:
       "The Pleiades is an open star cluster containing young, hot stars surrounded by reflection nebulosity.",
@@ -155,7 +155,7 @@ function displayObjects(list) {
       image.className = "object-image";
       image.alt = object.name;
       image.loading = "lazy";
-      image.src = "";
+      image.style.display = "none";
 
       const credit = document.createElement("small");
       credit.textContent = "Loading NASA image...";
@@ -181,6 +181,11 @@ function displayObjects(list) {
           );
 
           image.src = imageLink.href;
+
+          image.onload = () => {
+           image.style.display = "block";
+          };
+          
 
           const metadata = item.data[0];
           credit.textContent =
