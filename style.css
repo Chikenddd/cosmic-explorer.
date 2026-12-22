@@ -269,3 +269,58 @@ nav a:focus-visible {
     flex-wrap: wrap;
   }
 }
+/* RANDOM DISCOVERY BUTTON */
+
+.random-button {
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  background: #173438;
+  color: #57d6df;
+  border: 1px solid #57d6df;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.random-button:hover {
+  background: #21494e;
+}
+
+/* INTERACTIVE MAP MARKERS */
+
+#sky-map {
+  position: relative;
+  background:
+    radial-gradient(circle at 50% 50%, #182b3a, #10151c 70%);
+}
+
+.sky-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border: 1px solid #57d6df;
+  border-radius: 50%;
+  background: rgba(25, 65, 75, 0.75);
+  color: #8af5ff;
+  font-size: 19px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+  z-index: 2;
+}
+
+.sky-marker:hover,
+.sky-marker:focus-visible {
+  transform: translate(-50%, -50%) scale(1.25);
+  background: #23545c;
+  outline: 2px solid #57d6df;
+}
+
+.map-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  color: #aeb6c0;
+  font-size: 11px;
+  pointer-events: none;
+}
