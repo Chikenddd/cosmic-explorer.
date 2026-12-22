@@ -1,53 +1,82 @@
 
-<header>
-  <div class="logo">COSMIC<span>.</span></div>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#explore">Explore</a>
-    <a href="#about">About</a>
-  </nav>
-</header>
+<!DOCTYPE html>
+<html lang="en">
 
-<section class="hero" id="home">
-  <p class="eyebrow">ASTRONOMY EXPLORATION PLATFORM</p>
-  <h1>Discover the <span>Universe.</span></h1>
-  <p class="subtitle">
-    Explore galaxies, nebulae and distant stars
-    through an interactive astronomical platform.
-  </p>
-</section>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<main>
-  <section id="explore">
-    <div class="section-heading">
-      <h2>Sky Explorer</h2>
-      <span>INTERACTIVE MAP</span>
-    </div>
+  <meta name="description" content="Explore galaxies, nebulae and distant stars with Cosmic Explorer, an interactive astronomy platform.">
 
-    <div id="sky-map"></div>
-  </section>
+  <title>Cosmic Explorer | Discover the Universe</title>
 
-  <section class="database">
-    <h2>Celestial Database</h2>
+  <link rel="stylesheet" href="style.css">
+</head>
 
-    <input
-      id="search"
-      type="search"
-      placeholder="Search galaxies, nebulae..."
-    >
+<body>
 
-    <div id="objects" class="objects"></div>
-  </section>
+  <header>
+    <div class="logo">COSMIC<span>.</span></div>
 
-  <section class="details" id="about">
-    <p class="eyebrow">OBJECT INFORMATION</p>
-    <h2 id="object-name">Welcome, Explorer.</h2>
-    <p id="object-description">
-      Select an astronomical object to discover more about it.
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#explore">Explore</a>
+      <a href="#about">About</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <p class="eyebrow">ASTRONOMY EXPLORATION PLATFORM</p>
+
+    <h1>Discover the <span>Universe.</span></h1>
+
+    <p class="subtitle">
+      Explore galaxies, nebulae and distant stars
+      through an interactive astronomical platform.
     </p>
   </section>
-</main>
 
-<footer>
-  COSMIC EXPLORER · INDEPENDENT ASTRONOMY PROJECT
-</footer>
+  <main>
+
+    <section id="explore">
+      <div class="section-heading">
+        <h2>Sky Explorer</h2>
+        <span>INTERACTIVE MAP</span>
+      </div>
+
+      <div id="sky-map"></div>
+    </section>
+
+    <section class="database">
+      <h2>Celestial Database</h2>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="Search galaxies, nebulae..."
+        aria-label="Search celestial objects"
+      >
+
+      <div id="objects" class="objects"></div>
+    </section>
+
+    <section class="details" id="about">
+      <p class="eyebrow">OBJECT INFORMATION</p>
+
+      <h2 id="object-name">Welcome, Explorer.</h2>
+
+      <p id="object-description">
+        Select an astronomical object to discover more about it.
+      </p>
+    </section>
+
+  </main>
+
+  <footer>
+    COSMIC EXPLORER · INDEPENDENT ASTRONOMY PROJECT
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
