@@ -327,11 +327,14 @@ nav a:focus-visible {
 
 /* ASTRONOMICAL OBJECT IMAGES */
 .object-image {
+  display: block;
   width: 100%;
-  height: 180px;
+  height: 190px;
   object-fit: cover;
+  object-position: center;
   border-radius: 8px;
   margin-bottom: 10px;
+  background: #101820;
 }
 
 .object-card small {
