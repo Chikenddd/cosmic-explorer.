@@ -1,69 +1,131 @@
 
-// 1. CELESTIAL OBJECT DATABASE
+// ==========================================
+// COSMIC EXPLORER — CELESTIAL DATABASE
+// ==========================================
 
 const objects = [
   {
     name: "Andromeda Galaxy",
     type: "Galaxy",
     distance: "2.5 million light-years",
+    constellation: "Andromeda",
     description:
-      "Andromeda is the nearest major galaxy to the Milky Way. It contains approximately one trillion stars."
+      "Andromeda is the nearest major galaxy to the Milky Way. It contains hundreds of billions of stars and is approaching our galaxy.",
+    fact:
+      "Andromeda is expected to merge with the Milky Way in several billion years.",
+    position: { x: 22, y: 30 }
   },
   {
     name: "Orion Nebula",
     type: "Nebula",
     distance: "1,344 light-years",
+    constellation: "Orion",
     description:
-      "The Orion Nebula is a massive star-forming region where new stars are born."
+      "The Orion Nebula is a large star-forming region containing young stars, gas and dust.",
+    fact:
+      "It is one of the brightest nebulae visible from Earth.",
+    position: { x: 72, y: 25 }
   },
   {
     name: "Milky Way",
     type: "Galaxy",
     distance: "Our home galaxy",
+    constellation: "Sagittarius region",
     description:
-      "The Milky Way is a barred spiral galaxy containing our Solar System."
+      "The Milky Way is a barred spiral galaxy containing our Solar System and hundreds of billions of stars.",
+    fact:
+      "Our Solar System is located in a spiral feature called the Orion Arm.",
+    position: { x: 50, y: 65 }
   },
   {
     name: "Crab Nebula",
     type: "Supernova Remnant",
     distance: "6,500 light-years",
+    constellation: "Taurus",
     description:
-      "The Crab Nebula is the remnant of a supernova explosion observed in 1054."
+      "The Crab Nebula is an expanding cloud of material left behind by a supernova explosion observed in 1054.",
+    fact:
+      "At its centre is a rapidly rotating neutron star called a pulsar.",
+    position: { x: 83, y: 70 }
   },
   {
     name: "Sombrero Galaxy",
     type: "Galaxy",
-    distance: "31 million light-years",
+    distance: "Approximately 30 million light-years",
+    constellation: "Virgo",
     description:
-      "The Sombrero Galaxy is famous for its bright central bulge and prominent dust lane."
+      "The Sombrero Galaxy is known for its bright central bulge and prominent dark dust lane.",
+    fact:
+      "Its distinctive appearance makes it one of the most recognizable galaxies.",
+    position: { x: 35, y: 75 }
   },
   {
     name: "Pleiades",
     type: "Star Cluster",
-    distance: "444 light-years",
+    distance: "Approximately 444 light-years",
+    constellation: "Taurus",
     description:
-      "The Pleiades is an open star cluster also known as the Seven Sisters."
+      "The Pleiades is an open star cluster containing young, hot stars surrounded by reflection nebulosity.",
+    fact:
+      "It is also known as the Seven Sisters.",
+    position: { x: 62, y: 48 }
   }
 ];
 
-// 2. DISPLAY DATABASE
+// ==========================================
+// ELEMENTS
+// ==========================================
 
 const container = document.getElementById("objects");
 const search = document.getElementById("search");
+const map = document.getElementById("sky-map");
 
-let visibleObjects = objects;
+const objectName = document.getElementById("object-name");
+const objectDescription =
+  document.getElementById("object-description");
+
+const about = document.getElementById("about");
+
+if (!container || !search || !map ||
+    !objectName || !objectDescription || !about) {
+  throw new Error("Cosmic Explorer: Required HTML elements are missing.");
+}
+
+// ==========================================
+// DISPLAY OBJECT INFORMATION
+// ==========================================
+
+function showObject(object) {
+  objectName.textContent = object.name;
+
+  objectDescription.textContent =
+    `${object.description} ` +
+    `Distance: ${object.distance}. ` +
+    `Constellation: ${object.constellation}. ` +
+    `Did you know? ${object.fact}`;
+
+  about.scrollIntoView({
+    behavior: "smooth",
+    block: "start"
+  });
+}
+
+// ==========================================
+// DISPLAY DATABASE CARDS
+// ==========================================
 
 function displayObjects(list) {
-  visibleObjects = list;
-  container.innerHTML = "";
+  container.replaceChildren();
 
   if (list.length === 0) {
-    container.innerHTML = "<p>No objects found.</p>";
+    const message = document.createElement("p");
+    message.textContent = "No celestial objects found.";
+    container.appendChild(message);
     return;
   }
 
-  list.forEach((object, index) => {
-    const card = document.createElement("div");
+  list.forEach(object => {
+    const card = document.createElement("article");
     card.className = "object-card";
 
     const name = document.createElement("h3");
@@ -77,130 +139,99 @@ function displayObjects(list) {
 
     const button = document.createElement("button");
     button.textContent = "Explore object";
-    button.dataset.index = index;
+    button.type = "button";
+
+    button.addEventListener("click", () => {
+      showObject(object);
+    });
 
     card.append(name, type, distance, button);
     container.appendChild(card);
   });
 }
 
-// 3. EXPLORE BUTTONS
+// ==========================================
+// SEARCH
+// ==========================================
 
-container.addEventListener("click", function(event) {
-  const button = event.target.closest("button");
-
-  if (!button) return;
-
-  const index = Number(button.dataset.index);
-  const object = visibleObjects[index];
-
-  if (!object) return;
-
-  document.getElementById("object-name").textContent =
-    object.name;
-
-  document.getElementById("object-description").textContent =
-    object.description + " Distance: " + object.distance;
-
-  document.getElementById("about").scrollIntoView({
-    behavior: "smooth"
-  });
-});
-
-// 4. SEARCH FUNCTION
-
-search.addEventListener("input", function() {
+search.addEventListener("input", () => {
   const query = search.value.toLowerCase().trim();
 
-  const filtered = objects.filter(object =>
-    object.name.toLowerCase().includes(query) ||
-    object.type.toLowerCase().includes(query)
-  );
+  const filtered = objects.filter(object => {
+    return [
+      object.name,
+      object.type,
+      object.distance,
+      object.constellation,
+      object.description
+    ].some(value => value.toLowerCase().includes(query));
+  });
 
   displayObjects(filtered);
 });
 
-// 5. INITIALIZE DATABASE
+// ==========================================
+// RANDOM DISCOVERY
+// ==========================================
 
-displayObjects(objects);
+const randomButton = document.createElement("button");
 
-// 6. ILLUSTRATIVE STAR MAP
+randomButton.type = "button";
+randomButton.textContent = "Discover a random object";
+randomButton.className = "random-button";
 
-const map = document.getElementById("sky-map");
+container.parentElement.insertBefore(
+  randomButton,
+  container
+);
 
-const canvas = document.createElement("canvas");
-
-canvas.style.width = "100%";
-canvas.style.height = "100%";
-canvas.style.display = "block";
-
-map.appendChild(canvas);
-
-const ctx = canvas.getContext("2d");
-
-function drawStars() {
-  canvas.width = map.clientWidth;
-  canvas.height = map.clientHeight;
-
-  ctx.fillStyle = "#10151c";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Draw stars
-
-  for (let i = 0; i < 140; i++) {
-    const x = Math.random() * canvas.width;
-    const y = Math.random() * canvas.height;
-    const radius = Math.random() * 1.5 + 0.5;
-
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-
-    ctx.fillStyle = "#d9f5ff";
-    ctx.fill();
-  }
-
-  // Add map labels
-
-  ctx.fillStyle = "#57d6df";
-  ctx.font = "12px Arial";
-
-  ctx.fillText("ANDROMEDA", 20, 30);
-  ctx.fillText("ORION", canvas.width - 65, canvas.height - 25);
-
-  ctx.fillStyle = "#929ba7";
-  ctx.font = "11px Arial";
-
-  ctx.fillText(
-    "Click anywhere to discover an object",
-    20,
-    canvas.height - 25
-  );
-}
-
-// Draw map
-
-drawStars();
-
-// Redraw when screen size changes
-
-window.addEventListener("resize", drawStars);
-
-// 7. MAP INTERACTION
-
-canvas.addEventListener("click", function() {
+randomButton.addEventListener("click", () => {
   const randomIndex = Math.floor(
     Math.random() * objects.length
   );
 
-  const object = objects[randomIndex];
-
-  document.getElementById("object-name").textContent =
-    object.name;
-
-  document.getElementById("object-description").textContent =
-    object.description + " Distance: " + object.distance;
-
-  document.getElementById("about").scrollIntoView({
-    behavior: "smooth"
-  });
+  showObject(objects[randomIndex]);
 });
+
+// ==========================================
+// INTERACTIVE ILLUSTRATIVE SKY MAP
+// ==========================================
+
+function createSkyMap() {
+  map.replaceChildren();
+
+  objects.forEach(object => {
+    const marker = document.createElement("button");
+
+    marker.type = "button";
+    marker.className = "sky-marker";
+    marker.textContent = "✦";
+    marker.title = object.name;
+    marker.setAttribute(
+      "aria-label",
+      `Explore ${object.name}`
+    );
+
+    marker.style.left = `${object.position.x}%`;
+    marker.style.top = `${object.position.y}%`;
+
+    marker.addEventListener("click", () => {
+      showObject(object);
+    });
+
+    map.appendChild(marker);
+  });
+
+  const hint = document.createElement("p");
+  hint.className = "map-hint";
+  hint.textContent = "Select a glowing marker to explore an object.";
+
+  map.appendChild(hint);
+}
+
+// ==========================================
+// INITIALIZE WEBSITE
+// ==========================================
+
+displayObjects(objects);
+createSkyMap();
