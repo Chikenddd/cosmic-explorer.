@@ -324,3 +324,19 @@ nav a:focus-visible {
   font-size: 11px;
   pointer-events: none;
 }
+
+/* ASTRONOMICAL OBJECT IMAGES */
+.object-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.object-card small {
+  display: block;
+  color: #aeb6c0;
+  font-size: 11px;
+  margin-bottom: 12px;
+}
