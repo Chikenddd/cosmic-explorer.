@@ -151,20 +151,18 @@ function displayObjects(list) {
 }
 
 // ==========================================
-// SEARCH
+// PRECISE SEARCH
 // ==========================================
 
 search.addEventListener("input", () => {
   const query = search.value.toLowerCase().trim();
 
   const filtered = objects.filter(object => {
-    return [
-      object.name,
-      object.type,
-      object.distance,
-      object.constellation,
-      object.description
-    ].some(value => value.toLowerCase().includes(query));
+    return (
+      object.name.toLowerCase().includes(query) ||
+      object.type.toLowerCase().includes(query) ||
+      object.constellation.toLowerCase().includes(query)
+    );
   });
 
   displayObjects(filtered);
