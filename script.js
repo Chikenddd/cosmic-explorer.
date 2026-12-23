@@ -150,6 +150,7 @@ function displayObjects(list) {
     const name = document.createElement("h3");
     name.textContent = object.name;
 
+  
     // ASTRONOMICAL IMAGE
     if (object.imageQuery) {
       const image = document.createElement("img");
@@ -160,6 +161,89 @@ function displayObjects(list) {
 
       const credit = document.createElement("small");
       credit.textContent = "Loading NASA image...";
+
+      // Reveal the image only after it loads successfully
+      image.onload = () => {
+        image.hidden = false;
+      };
+
+      // Handle image loading errors
+      image.onerror = () => {
+        image.remove();
+        credit.textContent = "NASA image could not be loaded.";
+      };
+
+      card.append(image, credit);
+
+      // Build NASA API request
+      const url = new URL(
+        "https://images-api.nasa.gov/search"
+      );
+
+      url.searchParams.set("q", object.imageQuery);
+      url.searchParams.set("media_type", "image");
+      url.searchParams.set("page_size", "10");
+
+      fetch(url.toString())
+        .then(response => {
+          if (!response.ok) {
+            throw new Error(
+              `NASA API error: ${response.status}`
+            );
+          }
+
+          return response.json();
+        })
+        .then(data => {
+          const items = data?.collection?.items || [];
+
+          // Find an image result with a usable URL
+          const item = items.find(result =>
+            result.data?.[0]?.media_type === "image" &&
+            Array.isArray(result.links) &&
+            result.links.some(link =>
+              typeof link.href === "string"
+            )
+          );
+
+          if (!item) {
+            throw new Error("No NASA image results found.");
+          }
+
+          // Prefer the full image link, then preview
+          const imageLink =
+            item.links.find(link =>
+              link.render === "image" && link.href
+            ) ||
+            item.links.find(link =>
+              link.rel === "preview" && link.href
+            ) ||
+            item.links.find(link =>
+              link.href
+            );
+
+          if (!imageLink?.href) {
+            throw new Error("No usable image URL found.");
+          }
+
+          credit.textContent =
+            "Image source: NASA / " +
+            (item.data[0].center || "NASA");
+
+          image.src = imageLink.href;
+        })
+        .catch(error => {
+          console.error(
+            `Image error for ${object.name}:`,
+            error
+          );
+
+          image.remove();
+          credit.textContent =
+            "NASA image unavailable. Please try again later.";
+        });
+    }
+
 
       // Set image events BEFORE assigning its URL
       image.onload = () => {
