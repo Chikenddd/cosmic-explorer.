@@ -91,8 +91,6 @@ const objectDescription =
 
 const about = document.getElementById("about");
 
-// Check that required HTML elements exist
-
 if (
   !container ||
   !search ||
@@ -151,8 +149,6 @@ async function loadNASAImage(object, image, credit) {
 
     const items = data?.collection?.items || [];
 
-    // Find a result containing an image link
-
     const item = items.find(result =>
       result.data?.[0]?.media_type === "image" &&
       Array.isArray(result.links) &&
@@ -169,8 +165,6 @@ async function loadNASAImage(object, image, credit) {
       throw new Error("No suitable NASA image found.");
     }
 
-    // Prefer a full image link, then a preview link
-
     const imageLink =
       item.links.find(link =>
         link.render === "image" && link.href
@@ -183,13 +177,9 @@ async function loadNASAImage(object, image, credit) {
       throw new Error("NASA image URL is missing.");
     }
 
-    // Display image credit
-
     credit.textContent =
       "Image source: NASA / " +
       (item.data[0].center || "NASA");
-
-    // Load the actual image
 
     image.src = imageLink.href;
 
@@ -243,20 +233,19 @@ function displayObjects(list) {
 
       image.className = "object-image";
       image.alt = object.name;
-      image.loading = "lazy";
+
+      // Changed from lazy to eager for testing
+      image.loading = "eager";
+
       image.hidden = true;
 
       const credit = document.createElement("small");
 
       credit.textContent = "Loading NASA image...";
 
-      // Reveal image after successful loading
-
       image.onload = () => {
         image.hidden = false;
       };
-
-      // Handle image loading errors
 
       image.onerror = () => {
         console.error(
@@ -271,8 +260,6 @@ function displayObjects(list) {
       };
 
       card.append(image, credit);
-
-      // Request NASA image
 
       loadNASAImage(object, image, credit);
     }
@@ -389,8 +376,6 @@ function createSkyMap() {
     map.appendChild(marker);
   });
 
-  // MAP INSTRUCTIONS
-
   const hint = document.createElement("p");
 
   hint.className = "map-hint";
@@ -410,3 +395,4 @@ displayObjects(objects);
 createSkyMap();
 
 console.log("Cosmic Explorer successfully initialized.");
+
