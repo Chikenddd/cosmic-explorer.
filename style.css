@@ -1,4 +1,8 @@
 
+/* ================================
+   1. GLOBAL SETTINGS
+================================ */
+
 * {
   margin: 0;
   padding: 0;
@@ -16,11 +20,25 @@ body {
   line-height: 1.6;
 }
 
+:root {
+  --accent: #57d6df;
+  --background: #080a0d;
+  --surface: #10151a;
+  --surface-light: #131d24;
+  --border: #292f36;
+  --muted: #929ba7;
+}
+
+/* ================================
+   2. HEADER AND NAVIGATION
+================================ */
+
 header {
   padding: 20px 7%;
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
   border-bottom: 1px solid #252a30;
 }
 
@@ -32,19 +50,29 @@ header {
 
 .logo span,
 .hero h1 span {
-  color: #57d6df;
+  color: var(--accent);
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
 }
 
 nav a {
   color: #aeb6c0;
   text-decoration: none;
-  margin-left: 15px;
   font-size: 13px;
+  transition: color 0.25s ease;
 }
 
 nav a:hover {
-  color: #57d6df;
+  color: var(--accent);
 }
+
+/* ================================
+   3. HERO SECTION
+================================ */
 
 .hero {
   text-align: center;
@@ -52,7 +80,7 @@ nav a:hover {
 }
 
 .eyebrow {
-  color: #57d6df;
+  color: var(--accent);
   font-size: 11px;
   letter-spacing: 3px;
   margin-bottom: 20px;
@@ -65,10 +93,14 @@ nav a:hover {
 }
 
 .subtitle {
-  color: #929ba7;
+  color: var(--muted);
   max-width: 550px;
   margin: auto;
 }
+
+/* ================================
+   4. MAIN CONTENT
+================================ */
 
 main {
   max-width: 1100px;
@@ -84,23 +116,68 @@ section {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 10px;
   margin-bottom: 20px;
 }
 
 .section-heading span {
-  color: #57d6df;
+  color: var(--accent);
   font-size: 10px;
   letter-spacing: 2px;
 }
 
+/* ================================
+   5. INTERACTIVE SKY MAP
+================================ */
+
 #sky-map {
+  position: relative;
   width: 100%;
   height: 380px;
-  background: #10151c;
+  min-height: 280px;
+  background:
+    radial-gradient(circle at 50% 50%, #182b3a, #10151c 70%);
   border: 1px solid #30363d;
   border-radius: 10px;
   overflow: hidden;
 }
+
+.sky-marker {
+  position: absolute;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: rgba(25, 65, 75, 0.75);
+  color: #8af5ff;
+  font-size: 19px;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.sky-marker:hover,
+.sky-marker:focus-visible {
+  transform: translate(-50%, -50%) scale(1.25);
+  background: #23545c;
+  outline: 2px solid var(--accent);
+}
+
+.map-hint {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  color: #aeb6c0;
+  font-size: 11px;
+  pointer-events: none;
+}
+
+/* ================================
+   6. CELESTIAL DATABASE
+================================ */
 
 .database {
   margin-top: 60px;
@@ -119,42 +196,92 @@ section {
   color: white;
   font-size: 15px;
   margin-bottom: 20px;
+  transition: border-color 0.2s ease;
 }
 
 #search:focus {
-  outline: 1px solid #57d6df;
+  border-color: var(--accent);
+  outline: none;
 }
 
 .objects {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
 }
 
+/* ================================
+   7. OBJECT CARDS
+================================ */
+
 .object-card {
-  padding: 20px;
-  background: #10151a;
-  border: 1px solid #292f36;
-  border-radius: 9px;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.object-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  background: var(--surface-light);
 }
 
 .object-card h3 {
-  margin-bottom: 8px;
+  margin: 16px 16px 8px;
+  font-size: 18px;
 }
 
 .object-card p {
-  color: #929ba7;
+  margin: 0 16px;
+  color: var(--muted);
   font-size: 13px;
 }
 
+/* ================================
+   8. ASTRONOMICAL IMAGES
+================================ */
+
+.object-image {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  object-position: center;
+  background: #101820;
+}
+
+/* Keep hidden images hidden until they load */
+.object-image[hidden] {
+  display: none;
+}
+
+.object-card small {
+  display: block;
+  color: #aeb6c0;
+  font-size: 11px;
+  margin: 8px 16px;
+}
+
+/* ================================
+   9. EXPLORE OBJECT BUTTON
+================================ */
+
 .object-card button {
-  margin-top: 15px;
+  margin: 15px 16px 18px;
   padding: 9px 14px;
-  color: #57d6df;
+  color: var(--accent);
   background: transparent;
-  border: 1px solid #57d6df;
+  border: 1px solid var(--accent);
   border-radius: 5px;
   cursor: pointer;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
 }
 
 .object-card button:hover {
@@ -165,16 +292,39 @@ section {
   transform: scale(0.97);
 }
 
+/* ================================
+   10. RANDOM DISCOVERY BUTTON
+================================ */
+
+.random-button {
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  background: #173438;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.random-button:hover {
+  background: #21494e;
+}
+
+/* ================================
+   11. OBJECT DETAILS
+================================ */
+
 .details {
   margin-top: 40px;
   padding: 25px;
-  background: #10151a;
-  border: 1px solid #292f36;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 9px;
 }
 
 .details h2 {
-  color: #57d6df;
+  color: var(--accent);
   margin-bottom: 10px;
 }
 
@@ -186,6 +336,10 @@ section {
   margin-bottom: 10px;
 }
 
+/* ================================
+   12. FOOTER
+================================ */
+
 footer {
   margin-top: 65px;
   padding: 25px;
@@ -195,151 +349,66 @@ footer {
   font-size: 12px;
 }
 
-@media (max-width: 550px) {
-  header {
-    padding: 18px;
-  }
-
-  nav a {
-    margin-left: 8px;
-    font-size: 11px;
-  }
-
-  .objects {
-    grid-template-columns: 1fr;
-  }
-
-  .hero {
-    padding: 55px 18px;
-  }
-}
-
-/* INTERACTION IMPROVEMENTS */
-
-nav a {
-  transition: color 0.25s ease;
-}
-
-.object-card {
-  transition:
-    transform 0.25s ease,
-    border-color 0.25s ease,
-    background 0.25s ease;
-}
-
-.object-card:hover {
-  transform: translateY(-4px);
-  border-color: #57d6df;
-  background: #131d24;
-}
-
-.object-card button {
-  transition:
-    background 0.2s ease,
-    transform 0.2s ease;
-}
-
-#search {
-  transition: border-color 0.2s ease;
-}
+/* ================================
+   13. ACCESSIBILITY
+================================ */
 
 #search:focus-visible,
 button:focus-visible,
 nav a:focus-visible {
-  outline: 2px solid #57d6df;
+  outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
 
-#sky-map {
-  position: relative;
-  min-height: 280px;
-}
+/* ================================
+   14. RESPONSIVE DESIGN
+================================ */
 
-@media (max-width: 550px) {
-  #sky-map {
-    height: 300px;
+@media (max-width: 700px) {
+  header {
+    padding: 18px;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    justify-content: center;
   }
 
   main {
     padding: 18px;
   }
 
+  .hero {
+    padding: 55px 18px;
+  }
+
   .section-heading {
-    gap: 10px;
     flex-wrap: wrap;
   }
-}
-/* RANDOM DISCOVERY BUTTON */
 
-.random-button {
-  padding: 12px 18px;
-  margin-bottom: 20px;
-  background: #173438;
-  color: #57d6df;
-  border: 1px solid #57d6df;
-  border-radius: 6px;
-  cursor: pointer;
-  transition: background 0.2s ease;
+  #sky-map {
+    height: 300px;
+  }
 }
 
-.random-button:hover {
-  background: #21494e;
+@media (max-width: 550px) {
+  .objects {
+    grid-template-columns: 1fr;
+  }
+
+  .object-image {
+    height: 200px;
+  }
 }
 
-/* INTERACTIVE MAP MARKERS */
-
-#sky-map {
-  position: relative;
-  background:
-    radial-gradient(circle at 50% 50%, #182b3a, #10151c 70%);
-}
-
-.sky-marker {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  width: 34px;
-  height: 34px;
-  border: 1px solid #57d6df;
-  border-radius: 50%;
-  background: rgba(25, 65, 75, 0.75);
-  color: #8af5ff;
-  font-size: 19px;
-  cursor: pointer;
-  transition: transform 0.2s ease, background 0.2s ease;
-  z-index: 2;
-}
-
-.sky-marker:hover,
-.sky-marker:focus-visible {
-  transform: translate(-50%, -50%) scale(1.25);
-  background: #23545c;
-  outline: 2px solid #57d6df;
-}
-
-.map-hint {
-  position: absolute;
-  bottom: 12px;
-  left: 12px;
-  color: #aeb6c0;
-  font-size: 11px;
-  pointer-events: none;
-}
-
-/* ASTRONOMICAL OBJECT IMAGES */
-.object-image {
-  display: block;
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-  object-position: center;
-  border-radius: 8px;
-  margin-bottom: 10px;
-  background: #101820;
-}
-
-.object-card small {
-  display: block;
-  color: #aeb6c0;
-  font-size: 11px;
-  margin-bottom: 12px;
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
