@@ -132,6 +132,7 @@ function showObject(object) {
 // DISPLAY DATABASE CARDS
 // ==========================================
 
+
 function displayObjects(list) {
   container.replaceChildren();
 
@@ -155,46 +156,62 @@ function displayObjects(list) {
       image.className = "object-image";
       image.alt = object.name;
       image.loading = "lazy";
-      image.style.display = "none";
+      image.hidden = true;
 
       const credit = document.createElement("small");
       credit.textContent = "Loading NASA image...";
 
+      // Set image events BEFORE assigning its URL
+      image.onload = () => {
+        image.hidden = false;
+      };
+
+      image.onerror = () => {
+        image.remove();
+        credit.textContent = "Image currently unavailable.";
+      };
+
       card.append(image, credit);
 
-      fetch(
-        `https://images-api.nasa.gov/search?q=${encodeURIComponent(object.imageQuery)}&media_type=image`
-      )
+      const url =
+        "https://images-api.nasa.gov/search?q=" +
+        encodeURIComponent(object.imageQuery) +
+        "&media_type=image&page_size=10";
+
+      fetch(url)
         .then(response => {
-          if (!response.ok) throw new Error("Image request failed");
+          if (!response.ok) {
+            throw new Error("NASA API request failed");
+          }
           return response.json();
         })
         .then(data => {
-          const item = data.collection.items.find(item =>
-            item.links?.some(link => link.render === "image")
+          const items = data.collection.items || [];
+
+          const item = items.find(result =>
+            result.data?.[0]?.media_type === "image" &&
+            result.links?.some(link =>
+              link.render === "image"
+            )
           );
 
-          if (!item) throw new Error("No image found");
+          if (!item) {
+            throw new Error("No suitable image found");
+          }
 
           const imageLink = item.links.find(
             link => link.render === "image"
           );
 
-          image.src = imageLink.href;
-
-          image.onload = () => {
-           image.style.display = "block";
-          };
-          
-
-          const metadata = item.data[0];
           credit.textContent =
-            "Image: " +
-            (metadata.photographer || metadata.center || "NASA");
+            "Image source: NASA / " +
+            (item.data[0].center || "NASA");
+
+          image.src = imageLink.href;
         })
         .catch(() => {
           image.remove();
-          credit.textContent = "Image currently unavailable.";
+          credit.textContent = "NASA image unavailable.";
         });
     }
 
